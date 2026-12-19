@@ -1,0 +1,45 @@
+﻿# Dependencies
+**/node_modules/
+
+# Environment and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Vercel
+.vercel/
+**/.vercel/
+
+# Build outputs
+.next/
+**/dist/
+**/build/
+out/
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Local AWS / deployment artifacts
+*.zip
+deployed-lambda-inspect/
+lambda-final-test/
+lambda-staging/
+lambda-verify-deployed/
+cors-update-params.json
+
+# Local test scripts
+serverless-body-fix-test.mjs
+serverless-body-test.mjs
+test-deployed-dependencies.mjs
+test-express-body.mjs
+test-farmer-lambda.mjs
+test-lambda-event.mjs
