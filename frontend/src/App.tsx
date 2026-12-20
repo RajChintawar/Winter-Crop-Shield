@@ -1,6 +1,8 @@
+
 import { useCallback, useEffect, useState } from 'react'
 import { FarmFlowProvider } from './context/FarmFlowContext'
 import { WorkflowShell } from './components/WorkflowShell'
+import { LandingPage } from './pages/LandingPage'
 import { RegisterPage } from './pages/RegisterPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { DiagnosePage } from './pages/DiagnosePage'
@@ -10,7 +12,10 @@ import { AlertsPage } from './pages/AlertsPage'
 export type Navigate = (path: string, replace?: boolean) => void
 
 function FlowRoutes() {
-  const [path, setPath] = useState(() => typeof window === 'undefined' ? '/register' : window.location.pathname || '/register')
+  const [path, setPath] = useState(() =>
+    typeof window === 'undefined' ? '/' : window.location.pathname || '/'
+  )
+
   const navigate = useCallback<Navigate>((nextPath, replace = false) => {
     if (typeof window === 'undefined') return
     if (replace) window.history.replaceState(null, '', nextPath)
@@ -20,22 +25,36 @@ function FlowRoutes() {
   }, [])
 
   useEffect(() => {
-    const handlePopState = () => setPath(window.location.pathname || '/register')
+    const handlePopState = () => setPath(window.location.pathname || '/')
     window.addEventListener('popstate', handlePopState)
-    if (path === '/') navigate('/register', true)
     return () => window.removeEventListener('popstate', handlePopState)
-  }, [navigate, path])
+  }, [])
 
-  const route = path.replace(/\/$/, '') || '/register'
+  const route = path.replace(/\/$/, '') || '/'
+
+  if (route === '/') {
+    return <LandingPage navigate={navigate} />
+  }
+
   const Page = route === '/dashboard' ? DashboardPage
     : route === '/diagnose' ? DiagnosePage
       : route === '/advisory' ? AdvisoryPage
         : route === '/alerts' ? AlertsPage
-          : RegisterPage
+          : route === '/register' ? RegisterPage
+            : null
 
-  return <WorkflowShell currentPath={route} navigate={navigate}><Page navigate={navigate}/></WorkflowShell>
+  if (!Page) {
+    navigate('/', true)
+    return null
+  }
+
+  return (
+    <WorkflowShell currentPath={route} navigate={navigate}>
+      <Page navigate={navigate} />
+    </WorkflowShell>
+  )
 }
 
 export default function App() {
-  return <FarmFlowProvider><FlowRoutes/></FarmFlowProvider>
+  return <FarmFlowProvider><FlowRoutes /></FarmFlowProvider>
 }

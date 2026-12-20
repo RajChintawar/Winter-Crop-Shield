@@ -1,6 +1,6 @@
 import { createContext, useContext, useMemo, useState } from 'react'
 
-export type Language = 'English' | 'Hindi' | 'Telugu'
+export type Language = 'English' | 'Hindi' | 'Telugu' | 'Marathi'
 export type Farmer = { id: string; name: string; contact: string; language: Language; receiveAlerts?: boolean; alertSubscription?: string }
 export type Farm = {
   id: string
