@@ -72,8 +72,10 @@ Winter-Crop-Shield/
 │   └── package.json
 ├── README.md
 └── package.json
-│
-## 8. Run Locally
+
+
+## 8. Run locally
+
 
 ### Prerequisites
 - Node.js
@@ -94,7 +96,7 @@ pnpm install
 ### Frontend Deployment Configure
 VITE_API_BASE_URL=https://6z4282584f.execute-api.ap-south-1.amazonaws.com
 
-AWS Configuration
+## 9. AWS Configuration
 The production backend uses an AWS Lambda execution role rather than long-lived AWS access keys in application code.
 
 Configured infrastructure includes:
