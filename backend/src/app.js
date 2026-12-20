@@ -10,6 +10,7 @@ app.use(cors({ origin: (process.env.CORS_ORIGIN || 'http://localhost:3000').spli
 app.use((req, res, next) => {
   if (
     Buffer.isBuffer(req.body) &&
+    req.body.length > 0 &&
     req.headers['content-type']?.split(';')[0].trim().toLowerCase() === 'application/json'
   ) {
     if (req.body.length > 7 * 1024 * 1024) {

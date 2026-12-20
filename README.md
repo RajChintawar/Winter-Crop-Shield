@@ -1,29 +1,119 @@
-# Winter Crop Shield
+﻿# Winter Crop Shield
 
-A winter crop risk demonstration for Indian farmers, built for Winter Hacks (Bharat Builds Tour — Event 03, Dec 17–20, 2026).
+An AWS-powered winter crop protection platform designed to help smallholder farmers in India respond to cold waves, frost, and winter fog.
 
-## What is included
+**Built for Winter Hacks — Bharat Builds Tour, Event 03 (December 17–20, 2026).**
 
-- Guided Vite frontend flow at `/register`, `/dashboard`, `/diagnose`, `/advisory`, and `/alerts`, with responsive desktop step navigation and mobile bottom tabs.
-- Separate frost and disease-conducive estimates, live hourly forecast visualization, three-step multilingual advice, leaf-photo upload/validation, and alert history/test actions.
-- The local Vite server proxies `/api` and `/health` to the mock API on port 4000; set `VITE_API_BASE_URL` for a deployed API endpoint.
-- Express API source in `backend/`, wrapped for Lambda by `backend/lambda.js`.
-- Open-Meteo hourly weather service and deterministic crop risk engine independent of AI.
-- Optional AWS SDK v3 clients for DynamoDB, S3, Bedrock Converse, SNS and Polly.
-- `USE_MOCK_AWS=true` by default; the preview contains visibly simulated data and does not claim a live AWS connection.
+## 1. Problem Statement
 
-## Preview app
+Cold waves, low temperatures, and winter fog can threaten crop health and productivity. Smallholder farmers need accessible weather information, early risk awareness, and practical guidance to respond to changing conditions.
 
-The guided five-step app is the Vite SPA in `frontend/`. For a Vercel deployment of this frontend, set the project root directory to `frontend/`; its SPA rewrite is included. From the repository root, build it with `pnpm --filter winter-crop-shield-frontend build`. The older Next.js scaffold remains available as a separate preview.
+## 2. Our Solution
 
-With AWS mock mode enabled, API records are in process memory and the farmer profile lives only in the current browser session. A reload starts at registration. Live persistence requires the configured DynamoDB backend; the preview does not connect to AWS.
+Winter Crop Shield combines hyper-local weather forecasts, crop risk estimation, and farmer-oriented advisory workflows in a web application.
 
-## Backend
+## 3. Key Features
 
-From `backend/`, install the package dependencies, copy `.env.example` to a local environment file, and start `src/server.js`. Keep `USE_MOCK_AWS=true` for local mock mode. The API defaults to port 4000. The Lambda handler export is `backend/lambda.js`.
+- Farmer registration and farm profile management.
+- Dashboard displaying weather information and crop risk estimates.
+- Separate frost and disease-conducive risk indicators.
+- Hourly weather forecast visualization.
+- Crop advisory workflow with multilingual guidance.
+- Leaf-photo upload workflow for assisted crop assessment.
+- Alert history and test-alert actions.
 
-To use your AWS account, provision the required resources and least-privilege Lambda execution role first, then configure the backend runtime variables in `backend/.env.example`. The backend uses the Lambda execution role; do not create or place long-lived AWS access keys in the application. Configure a Bedrock model ID and model access, DynamoDB table/index, private S3 bucket, and optional SNS topic before switching mock mode off. No AWS resource provisioning or deployment has been run by this project.
+**Important:** Risk estimates are advisory indicators, not confirmed diagnoses or physical field measurements.
 
-## Safety and limitations
+## 4. Technology Stack
 
-The dashboard preview shows simulated forecast data, not live field measurements. Risk levels are estimates, not diagnosis. Humidity and cold do not independently confirm disease. The leaf workflow is assistive and communicates uncertainty; no pesticide product or dosage is prescribed. The API starter does not yet implement user authentication/authorization and must not be exposed to real farmer data until resource-level access control is added.
+| Layer | Technology |
+|---|---|
+| Frontend | React, Vite |
+| Styling | Tailwind CSS |
+| Backend | Node.js, Express |
+| API hosting | Amazon API Gateway, AWS Lambda |
+| Database | Amazon DynamoDB |
+| Image storage | Amazon S3 |
+| AI integration | Amazon Bedrock, Claude Haiku 4.5 |
+| Weather data | Open-Meteo |
+| Frontend hosting | Vercel |
+
+## 5. System Architecture
+
+1. Farmers interact with the React frontend hosted on Vercel.
+2. Frontend requests are sent to the backend through Amazon API Gateway.
+3. AWS Lambda executes the Node.js and Express backend.
+4. Open-Meteo supplies hourly weather forecast data.
+5. DynamoDB stores application records.
+6. Amazon S3 is configured for image storage.
+7. Amazon Bedrock provides the configured AI inference capability.
+
+## 6. Production Deployment
+
+**Frontend:** https://winter-crop-shield.vercel.app
+
+**Backend API:** https://6z4282584f.execute-api.ap-south-1.amazonaws.com
+
+**AWS Region:** `ap-south-1`
+
+The frontend is deployed on Vercel, and the backend is deployed using Amazon API Gateway and AWS Lambda.
+
+## 7. Repository Structure
+
+```text
+Winter-Crop-Shield/
+├── backend/
+│   ├── src/
+│   ├── lambda.js
+│   └── package.json
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+├── README.md
+└── package.json
+│
+## 8. Run Locally
+
+### Prerequisites
+- Node.js
+- pnpm
+- Git
+
+### Frontend
+```powershell
+cd frontend
+pnpm install
+pnpm dev
+
+### Backend
+cd backend
+pnpm install
+
+
+### Frontend Deployment Configure
+VITE_API_BASE_URL=https://6z4282584f.execute-api.ap-south-1.amazonaws.com
+
+AWS Configuration
+The production backend uses an AWS Lambda execution role rather than long-lived AWS access keys in application code.
+
+Configured infrastructure includes:
+- Amazon API Gateway
+- AWS Lambda
+- Amazon DynamoDB
+- Amazon S3
+- Amazon Bedrock
+10. Safety and Limitations
+- Weather-based risk indicators are estimates, not physical field measurements.
+- Cold temperatures and humidity alone do not confirm a crop disease.
+- Advisory content should not replace guidance from qualified agricultural experts.
+- The application does not prescribe pesticide products or dosages.
+- Authentication and resource-level authorization must be strengthened before handling sensitive real-world farmer data at scale.
+11. Project Information
+Project: Winter Crop Shield
+Event: Winter Hacks — Bharat Builds Tour
+Category: Cold-Wave and Winter Fog Crop Protection for Smallholder Farmers
+
+Winter Crop Shield — Helping farmers prepare for winter crop risks.
+
+```powershell
