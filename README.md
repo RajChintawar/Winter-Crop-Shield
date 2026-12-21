@@ -9,7 +9,7 @@ The platform combines location-based weather forecasts, crop-specific farm profi
 
 ### Project Links
 
-- **Live Application:** https://winter-crop-shield.vercel.app/
+- **Live Application:** https://winter-crop-shield-git-localization-review-raxxxs-projects.vercel.app/
 - **Production API:** https://6z4282584f.execute-api.ap-south-1.amazonaws.com
 - **GitHub Repository:** https://github.com/RajChintawar/Winter-Crop-Shield
 
